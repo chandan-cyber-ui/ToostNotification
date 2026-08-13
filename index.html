@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="button">
+        <button id="success" onclick="showToast(successMsg)">Success</button>
+        <button id="error" onclick="showToast(errorMsg)">Error</button>
+        <button id="invalid" onclick="showToast(invalidMsg)">invalid</button>
+    </div>
+    <div id="toastbox"></div>
+
+
+    <script>
+        let toastBox = document.getElementById("toastbox");
+
+        let successMsg =
+            '<i class="fa-solid fa-circle-check"></i> Successfully submitted';
+
+        let errorMsg =
+            '<i class="fa-solid fa-circle-xmark"></i> Please fix the error';
+
+        let invalidMsg =
+            '<i class="fa-solid fa-triangle-exclamation"></i> Invalid input';
+
+        function showToast(msg) {
+            const toast = document.createElement("div");
+
+            toast.classList.add("toast");
+            toast.innerHTML = msg;
+
+            toastBox.appendChild(toast);
+
+            // Convert message to lowercase
+            const text = msg.toLowerCase();
+
+            if (text.includes("error")) {
+                toast.classList.add("error");
+            }
+
+            if (text.includes("invalid")) {
+                toast.classList.add("invalid");
+            }
+
+            if (text.includes("success")) {
+                toast.classList.add("success");
+            }
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+    </script>
+
+</body>
+
+</html>
